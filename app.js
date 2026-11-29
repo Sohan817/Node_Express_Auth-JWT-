@@ -8,6 +8,9 @@ const authRoutes = require("./routes/authRouter");
 // middleware
 app.use(express.static("public"));
 
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+
 // view engine
 app.set("view engine", "ejs");
 
