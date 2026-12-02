@@ -1,4 +1,5 @@
 const User = require("../Model/User");
+const handleError = require("./handleError");
 
 const getSignUp = (req, res) => {
   res.render("signup");
@@ -14,11 +15,12 @@ const postSignUp = async (req, res) => {
     const user = await User.create({ email, password });
     res.status(201).json(user);
   } catch (err) {
-    res.status(201).send(err);
+    const errors = handleError(err);
+    res.status(400).json(errors);
   }
 };
 
-const postLogin = (req, res) => {
+const postLogin = async (req, res) => {
   const { email, password } = req.body;
 };
 

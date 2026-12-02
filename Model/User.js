@@ -1,19 +1,21 @@
 const mongoose = require("mongoose");
+const { isEmail } = require("validator");
 
-const userScema = new mongoose.Schema({
+const userSchema = new mongoose.Schema({
   email: {
     type: String,
-    required: true,
+    required: [true, "Email is required"],
     unique: true,
     lowercase: true,
+    validate: [isEmail, "Please provide a valid email address"],
   },
   password: {
     type: String,
-    required: true,
-    minLength: 5,
+    required: [true, "Password is required"],
+    minLength: [5, "Password must be at least 5 characters long"],
   },
 });
 
-const User = mongoose.model("user", userScema);
+const User = mongoose.model("user", userSchema);
 
 module.exports = User;
