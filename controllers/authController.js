@@ -15,6 +15,7 @@ const postSignUp = async (req, res) => {
     const user = await User.create({ email, password });
     res.status(201).json(user);
   } catch (err) {
+    console.log(err.name, err.code, err.message);
     const errors = handleError(err);
     res.status(400).json(errors);
   }
