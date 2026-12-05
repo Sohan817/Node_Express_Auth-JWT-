@@ -21,7 +21,6 @@ const userSchema = new mongoose.Schema({
 userSchema.pre("save", async function () {
   const salt = await bcrypt.genSalt();
   this.password = await bcrypt.hash(this.password, salt);
-  console.log("User about to be created and saved", this);
 });
 
 const User = mongoose.model("user", userSchema);
