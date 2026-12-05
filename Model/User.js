@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const bcrypt = require("bcrypt");
 const { isEmail } = require("validator");
 
 const userSchema = new mongoose.Schema({
@@ -16,13 +17,10 @@ const userSchema = new mongoose.Schema({
   },
 });
 
-//Mongoose middleware to run after saving a new user
-userSchema.post("save", function (doc) {
-  console.log("New user was created and saved", doc);
-});
-
-//Mongoose middleware to run before saving a new user
-userSchema.pre("save", function (next) {
+//hash the password before saving the user to the database
+userSchema.pre("save", async function () {
+  const salt = await bcrypt.genSalt();
+  this.password = await bcrypt.hash(this.password, salt);
   console.log("User about to be created and saved", this);
 });
 
