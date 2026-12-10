@@ -13,12 +13,22 @@
 
 <script>
   const form = document.querySelector(".signup-form");
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const email = form.email.value;
     const password = form.password.value;
-    console.log("Email:", email);
-    console.log("Password:", password);
+
+    try {
+      const res = await fetch("/signup", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email, password }),
+      });
+    } catch (error) {
+      console.error(error);
+    }
   });
 </script>
 <%- include('partials/footer'); -%>
