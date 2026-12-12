@@ -13,12 +13,36 @@
 
 <script>
   const form = document.querySelector(".login-form");
-  form.addEventListener("submit", (e) => {
+  const emailError = document.querySelector(".email-error");
+  const passwordError = document.querySelector(".password-error");
+
+  // Reset error messages on input
+  emailError.textContent = "";
+  passwordError.textContent = "";
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const email = form.email.value;
     const password = form.password.value;
-    console.log("Email:", email);
-    console.log("Password:", password);
+    try {
+      const res = await fetch("/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await res.json();
+      console.log(data);
+      if (data.email || data.password) {
+        emailError.textContent = data.email;
+        passwordError.textContent = data.password;
+      } else {
+        //location.assign("/");
+      }
+    } catch (error) {
+      console.error(error);
+    }
   });
 </script>
 
