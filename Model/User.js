@@ -25,18 +25,16 @@ userSchema.pre("save", async function () {
 
 userSchema.statics.login = async function (email, password) {
   const user = await this.findOne({ email });
-  try {
-    if (user) {
-      const auth = await bcrypt.compare(password, user.password);
-      if (auth) {
-        return user;
-      }
-      throw new Error("Incorrect password");
+  if (user) {
+    const auth = await bcrypt.compare(password, user.password);
+    if (auth) {
+      return user;
     }
-  } catch (err) {
-    throw new Error("Invalid email");
+    throw Error("incorrect password");
   }
+  throw Error("incorrect email");
 };
+
 const User = mongoose.model("user", userSchema);
 
 module.exports = User;

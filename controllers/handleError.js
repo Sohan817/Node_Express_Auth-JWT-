@@ -8,6 +8,14 @@ const handleError = (err) => {
     });
   }
 
+  //login errors
+  if (err.message === "incorrect email") {
+    errors.email = "Email is not registered";
+  }
+  if (err.message === "incorrect password") {
+    errors.password = "Password is incorrect";
+  }
+
   //duplicate error code
   if (err.code === 11000) {
     errors.email = "Email is already registered";

@@ -34,11 +34,11 @@
       });
       const data = await res.json();
       console.log(data);
-      if (data.email || data.password) {
-        emailError.textContent = data.email;
-        passwordError.textContent = data.password;
+      if (data.errors) {
+        emailError.textContent = data.errors.email;
+        passwordError.textContent = data.errors.password;
       } else {
-        //location.assign("/");
+        location.assign("/");
       }
     } catch (error) {
       console.error(error);
