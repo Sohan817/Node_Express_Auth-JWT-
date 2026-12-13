@@ -15,5 +15,4 @@ const authMiddleware = (req, res, next) => {
 
   res.redirect("/login");
 };
-
 module.exports = { authMiddleware };
