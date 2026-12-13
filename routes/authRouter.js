@@ -9,7 +9,7 @@ const {
   postLogin,
 } = require("../controllers/authController");
 
-router.get("/singup", getSignUp);
+router.get("/signup", getSignUp);
 router.post("/signup", postSignUp);
 router.get("/login", getLogin);
 router.post("/login", postLogin);
