@@ -2,7 +2,7 @@ const express = require("express");
 const mongoose = require("mongoose");
 const dotenv = require("dotenv").config();
 const cookieParser = require("cookie-parser");
-const { authMiddleware } = require("./middleware/authMiddleware");
+const { authMiddleware, currentUser } = require("./middleware/authMiddleware");
 
 const app = express();
 const authRoutes = require("./routes/authRouter");
@@ -31,3 +31,4 @@ mongoose
 app.get("/", (req, res) => res.render("home"));
 app.get("/smoothies", authMiddleware, (req, res) => res.render("smoothies"));
 app.use(authRoutes);
+app.get("*", currentUser);
