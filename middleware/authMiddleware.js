@@ -1,4 +1,5 @@
 const jwt = require("jsonwebtoken");
+const User = require("../Model/User");
 
 const authMiddleware = (req, res, next) => {
   const token = req.cookies.jwt;
@@ -30,8 +31,9 @@ const currentUser = (req, res, next) => {
         next();
       }
     });
+  } else {
+    res.locals.user = null;
+    next();
   }
-  res.locals.user = null;
-  next();
 };
 module.exports = { authMiddleware, currentUser };
